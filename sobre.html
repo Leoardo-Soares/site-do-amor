@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre | Morango do Amor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/home.css">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+    <div class="d-flex justify-content-center flex-wrap gap-3 mt-5" id="botoes-navegacao">
+        <button class="btn btn-outline-dark nav-btn" onclick="window.location.href='index.html'">Início</button>
+        <button class="btn btn-outline-dark nav-btn" onclick="window.location.href='home.html'">Produtos</button>
+        <button class="btn btn-outline-dark nav-btn" onclick="window.location.href='sobre.html'">Sobre</button>
+        <button class="btn btn-outline-dark nav-btn" onclick="window.location.href='index.html#contatoForm'">Contato</button>
+    </div>
+    <div class="container mt-5">
+    <!-- Produtos, preços e informações -->
+    <section class="container mb-5">
+        <h2 class="mb-4 text-center">Produtos, Preços e Informações</h2>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Produto</th>
+                        <th>Variações</th>
+                        <th>Preço</th>
+                        <th>Ingredientes</th>
+                        <th>Tempo de Preparo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Morango no Palito</td>
+                        <td>Chocolate ao leite, chocolate branco, confeitos</td>
+                        <td>R$ 6,00 (unidade)</td>
+                        <td>Morango fresco, chocolate ao leite/branco, confeitos</td>
+                        <td>10 minutos</td>
+                    </tr>
+                    <tr>
+                        <td>Caixa Especial</td>
+                        <td>6 ou 12 unidades, chocolate ao leite ou branco</td>
+                        <td>R$ 32,00 (6 un.)<br>R$ 60,00 (12 un.)</td>
+                        <td>Morango fresco, chocolate ao leite/branco, decoração</td>
+                        <td>30 minutos</td>
+                    </tr>
+                    <tr>
+                        <td>Morango do Amor Premium</td>
+                        <td>Chocolate belga, decoração exclusiva</td>
+                        <td>R$ 12,00 (unidade)</td>
+                        <td>Morango premium, chocolate belga, decoração especial</td>
+                        <td>15 minutos</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="alert alert-secondary">
+                    <strong>Taxa de entrega/frete:</strong> R$ 8,00 para a cidade. Consulte para outras regiões.<br>
+                    <strong>Tempo médio de entrega:</strong> 30 a 60 minutos após o preparo.<br>
+                    <strong>Pedidos para eventos:</strong> Consulte condições especiais e prazos maiores.
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="alert alert-secondary">
+                    <strong>Todos os produtos são feitos sob encomenda para garantir frescor e qualidade!</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+        <h2 class="mb-4 text-center">Sobre a Loja</h2>
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <img src="assets/img/morango.png" class="img-fluid rounded shadow" alt="Morango do Amor">
+            </div>
+            <div class="col-md-6">
+                <p class="lead">A <strong>Morango do Amor</strong> nasceu da paixão por doces artesanais e do desejo de espalhar alegria em cada mordida. Especializada no irresistível morango coberto com chocolate, nossa loja oferece produtos frescos, feitos com ingredientes selecionados e muito carinho.</p>
+                <div class="alert alert-info mt-3">
+                    <strong>Desde 2018 no mercado!</strong> São mais de 7 anos adoçando momentos especiais de nossos clientes com qualidade, carinho e tradição.
+                </div>
+                <div class="alert alert-success mt-3">
+                    <strong>Por que comprar na Morango do Amor?</strong><br>
+                    - Produtos sempre frescos e artesanais<br>
+                    - Ingredientes selecionados e de alta qualidade<br>
+                    - Atendimento personalizado para cada cliente<br>
+                    - Entrega rápida e segura<br>
+                    - Perfeito para presentes, festas e datas especiais!
+                </div>
+                <ul class="list-group list-group-flush mt-3">
+                    <li class="list-group-item">Morango no palito</li>
+                    <li class="list-group-item">Caixas personalizadas</li>
+                    <li class="list-group-item">Presentes para datas especiais</li>
+                    <li class="list-group-item">Atendimento para eventos</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        &copy; 2025 Morango do Amor. Todos os direitos reservados.
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        fetch('header.html').then(r => r.text()).then(html => {
+            document.getElementById('header-placeholder').innerHTML = html;
+        });
+    </script>
+</body>
+</html>

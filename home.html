@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morango do Amor | Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/home.css">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+    <header class="bg-danger text-white text-center py-5">
+        <h1 class="display-3 fw-bold">Morango do Amor</h1>
+        <p class="lead">O doce sucesso que conquistou o Brasil!</p>
+        <a href="#produtos" class="btn btn-light btn-lg mt-3">Ver Produtos</a>
+        <div class="d-flex justify-content-center flex-wrap gap-3 mt-4" id="botoes-navegacao">
+            <button class="btn btn-outline-dark nav-btn" onclick="window.location.href='index.html'">Início</button>
+            <button class="btn btn-outline-dark nav-btn" onclick="window.location.href='home.html'">Produtos</button>
+            <button class="btn btn-outline-dark nav-btn" onclick="window.location.href='sobre.html'">Sobre</button>
+            <button class="btn btn-outline-dark nav-btn" onclick="window.location.href='index.html#contatoForm'">Contato</button>
+        </div>
+    </header>
+    <section id="produtos" class="container mt-5">
+        <h2 class="mb-4 text-center">Nossos Produtos</h2>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="col">
+                <div class="card h-100">
+                    <img src="assets/img/morango1.jpg" class="card-img-top" alt="Morango no Palito">
+                    <div class="card-body">
+                        <h5 class="card-title">Morango no Palito</h5>
+                        <p class="card-text">Morango fresco coberto com chocolate ao leite e confeitos coloridos.</p>
+                        <button class="btn btn-danger w-100" onclick="adicionarCarrinho('Morango no Palito')">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="assets/img/morango2.jpg" class="card-img-top" alt="Caixa Especial">
+                    <div class="card-body">
+                        <h5 class="card-title">Caixa Especial</h5>
+                        <p class="card-text">Caixa com 6 morangos gourmet, perfeita para presentear.</p>
+                        <button class="btn btn-danger w-100" onclick="adicionarCarrinho('Caixa Especial')">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <img src="assets/img/morango3.jpg" class="card-img-top" alt="Morango do Amor Premium">
+                    <div class="card-body">
+                        <h5 class="card-title">Morango do Amor Premium</h5>
+                        <p class="card-text">Seleção premium de morangos com chocolate belga e decoração exclusiva.</p>
+                        <button class="btn btn-danger w-100" onclick="adicionarCarrinho('Morango do Amor Premium')">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-5 justify-content-center">
+            <div class="col-md-4 text-center">
+                <img src="assets/img/morango_ilustrativo1.png" class="img-fluid rounded shadow mb-3" alt="Morango Ilustrativo 1">
+            </div>
+            <div class="col-md-4 text-center">
+                <img src="assets/img/morango_ilustrativo2.png" class="img-fluid rounded shadow mb-3" alt="Morango Ilustrativo 2">
+            </div>
+        </div>
+    </section>
+    <section class="container mt-5">
+        <h2 class="mb-4 text-center">Depoimentos</h2>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="alert alert-success" role="alert">
+                    "O melhor morango com chocolate que já provei!"<br>
+                    <small>- Ana Paula</small>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="alert alert-warning" role="alert">
+                    "Entrega rápida e produto fresquinho. Recomendo!"<br>
+                    <small>- João Carlos</small>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="alert alert-danger" role="alert">
+                    "Perfeito para presentear quem você ama!"<br>
+                    <small>- Maria Eduarda</small>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <button class="btn btn-danger mx-2" onclick="window.location.href='index.html'">Ir para Início</button>
+            <button class="btn btn-outline-danger mx-2" onclick="window.location.href='sobre.html'">Sobre a Loja</button>
+            <button class="btn btn-outline-danger mx-2" onclick="window.location.href='contato.html'">Contato</button>
+        </div>
+    </section>
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        &copy; 2025 Morango do Amor. Todos os direitos reservados.
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        fetch('header.html').then(r => r.text()).then(html => {
+            // Corrige links do header para sempre apontar para os arquivos corretos
+            let temp = document.createElement('div');
+            temp.innerHTML = html;
+            temp.querySelectorAll('a.nav-link').forEach(a => {
+                if(a.textContent.includes('Home')) a.href = 'home.html';
+                if(a.textContent.includes('Sobre')) a.href = 'sobre.html';
+                if(a.textContent.includes('Contato')) a.href = 'contato.html';
+            });
+            document.getElementById('header-placeholder').innerHTML = temp.innerHTML;
+        });
+        function adicionarCarrinho(produto) {
+            if (!window.carrinho) window.carrinho = [];
+            window.carrinho.push(produto);
+            alert(produto + ' adicionado ao carrinho!');
+        }
+    </script>
+</body>
+</html>
